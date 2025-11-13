@@ -6,7 +6,7 @@
     <title>Of Everything - Tu Mercado Global</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <style>
-        /* ESTILOS CSS COMPLETOS */
+        /* ESTILOS COMPLETOS Y FUNCIONALES */
         :root {
             --primary: #2563eb;
             --primary-dark: #1d4ed8;
@@ -41,7 +41,7 @@
             padding: 0 15px;
         }
 
-        /* Header Styles */
+        /* Header */
         header {
             background-color: white;
             box-shadow: var(--shadow);
@@ -58,10 +58,11 @@
             padding: 1rem 0;
         }
 
-        .logo h1 {
-            color: var(--primary);
+        .logo {
             font-size: 1.8rem;
-            font-weight: 700;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
         }
 
         .logo span {
@@ -94,7 +95,7 @@
             align-items: center;
         }
 
-        /* Button Styles */
+        /* Botones */
         .btn {
             padding: 0.75rem 1.5rem;
             border-radius: var(--radius);
@@ -146,6 +147,11 @@
             box-shadow: var(--shadow);
         }
 
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
         /* Hero Section */
         .hero {
             background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(30, 64, 175, 0.9) 100%);
@@ -176,10 +182,10 @@
             flex-wrap: wrap;
         }
 
-        /* Features Section */
-        .features {
+        /* Products Section */
+        .products-section {
             padding: 5rem 0;
-            background-color: white;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
         }
 
         .section-title {
@@ -201,48 +207,113 @@
             font-size: 1.1rem;
         }
 
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        .feature-card {
-            background: white;
+        .products-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e2e8f0;
             border-radius: var(--radius);
-            padding: 2.5rem 2rem;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
+            background: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
             border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
         }
 
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
         }
 
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            display: block;
-        }
-
-        .feature-card h3 {
-            margin-bottom: 1rem;
-            color: var(--dark);
-            font-size: 1.4rem;
-        }
-
-        .feature-card p {
+        .product-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: var(--gray);
-            line-height: 1.7;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-seller {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Badges de categoría */
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: #dbeafe;
+            color: #1e40af;
         }
 
         /* Categories Section */
         .categories {
             padding: 5rem 0;
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            background: white;
         }
 
         .categories-grid {
@@ -258,6 +329,8 @@
             box-shadow: var(--shadow);
             transition: all 0.3s ease;
             cursor: pointer;
+            text-align: center;
+            padding: 2rem;
         }
 
         .category-card:hover {
@@ -265,27 +338,21 @@
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
         }
 
-        .category-img {
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-            background-color: #f8fafc;
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
         }
 
-        .category-content {
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .category-content h3 {
+        .category-card h3 {
             color: var(--dark);
             font-size: 1.2rem;
+            margin-bottom: 0.5rem;
         }
 
         /* For Section */
         .for-section {
             padding: 5rem 0;
-            background: white;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
         }
 
         .for-container {
@@ -295,7 +362,7 @@
         }
 
         .for-card {
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            background: white;
             border-radius: var(--radius);
             padding: 3rem 2.5rem;
             text-align: center;
@@ -419,48 +486,6 @@
             display: block;
         }
 
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .product-card {
-            border: 1px solid #e2e8f0;
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: all 0.3s ease;
-            background: white;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
-        }
-
-        .product-image {
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-            background-color: #f8fafc;
-        }
-
-        .product-info {
-            padding: 1.5rem;
-        }
-
-        .product-info h4 {
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .product-price {
-            font-weight: bold;
-            color: var(--primary);
-            font-size: 1.3rem;
-        }
-
         /* Form Styles */
         .form-group {
             margin-bottom: 1.5rem;
@@ -490,51 +515,6 @@
         textarea.form-control {
             min-height: 120px;
             resize: vertical;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 4rem 0 1rem;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-column h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            color: var(--secondary);
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--secondary);
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #94a3b8;
         }
 
         /* Modal Styles */
@@ -591,15 +571,49 @@
             font-weight: 600;
         }
 
-        /* Success Message */
-        .success-message {
-            display: none;
-            background-color: #d1fae5;
-            color: #065f46;
-            padding: 1rem 1.5rem;
-            border-radius: var(--radius);
-            margin-top: 1.5rem;
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
             text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
         }
 
         /* Responsive */
@@ -620,6 +634,22 @@
             .dashboard-nav ul {
                 flex-direction: column;
             }
+
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .products-filters {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -628,19 +658,18 @@
     <header>
         <div class="container">
             <nav class="navbar">
-                <div class="logo">
-                    <h1>Of <span>Everything</span></h1>
-                </div>
+                <a href="#" class="logo">Of <span>Everything</span></a>
+                
                 <div class="nav-links">
                     <a href="#inicio">Inicio</a>
-                    <a href="#caracteristicas">Características</a>
+                    <a href="#productos">Propiedades</a>
                     <a href="#categorias">Categorías</a>
-                    <a href="#vendedores">Vendedores</a>
-                    <a href="#compradores">Compradores</a>
+                    <a href="#vendedores">Vender</a>
                 </div>
+                
                 <div class="auth-buttons">
                     <a href="#" class="btn btn-outline" id="loginBtn">Iniciar Sesión</a>
-                    <a href="#" class="btn btn-primary" id="registerBtn">Registrarse</a>
+                    <a href="#" class="btn btn-primary" id="registerBtn">Publicar Propiedad</a>
                     <a href="#" class="btn btn-secondary" id="logoutBtn" style="display: none;">Cerrar Sesión</a>
                 </div>
             </nav>
@@ -652,43 +681,40 @@
         <!-- Hero Section -->
         <section class="hero" id="inicio">
             <div class="container">
-                <h2>Encuentra De Todo, En Cualquier Lugar</h2>
-                <p>La plataforma global para comprar y vender lo que necesites. Desde electrónicos hasta propiedades, todo en un solo lugar.</p>
+                <h2>Encuentra Tu Propiedad Ideal</h2>
+                <p>Explora miles de propiedades sin necesidad de registrarte. Encuentra casas, apartamentos, terrenos y más al mejor precio.</p>
                 <div class="hero-buttons">
-                    <a href="#" class="btn btn-primary" id="heroRegisterBtn">Comienza Gratis</a>
-                    <a href="#" class="btn btn-secondary" id="exploreProductsBtn">Explorar Productos</a>
+                    <a href="#productos" class="btn btn-primary">Ver Propiedades</a>
+                    <a href="#" class="btn btn-secondary" id="heroSellerBtn">Publicar Propiedad</a>
                 </div>
             </div>
         </section>
 
-        <!-- Features Section -->
-        <section class="features" id="caracteristicas">
+        <!-- Products Section -->
+        <section class="products-section" id="productos">
             <div class="container">
-                <div class="section-title">
-                    <h2>Por Qué Elegir Of Everything</h2>
-                    <p>La plataforma más completa para tus transacciones en línea</p>
+                <div class="products-header">
+                    <div class="section-title">
+                        <h2>Propiedades Disponibles</h2>
+                        <p>Descubre las mejores propiedades publicadas por nuestra comunidad</p>
+                    </div>
+                    <div class="products-filters">
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">Todas las categorías</option>
+                            <option value="casa">🏠 Casa</option>
+                            <option value="apartamento">🏢 Apartamento</option>
+                            <option value="terreno">🌳 Terreno</option>
+                            <option value="local">🏪 Local Comercial</option>
+                        </select>
+                        <select class="filter-select" id="sortFilter">
+                            <option value="newest">Más recientes</option>
+                            <option value="price-low">Precio: Menor a Mayor</option>
+                            <option value="price-high">Precio: Mayor a Menor</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🌍</div>
-                        <h3>Alcance Global</h3>
-                        <p>Conecta con compradores y vendedores de todo el mundo.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔒</div>
-                        <h3>Transacciones Seguras</h3>
-                        <p>Sistema de pagos seguro y protegido para todas tus transacciones.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🚀</div>
-                        <h3>Envíos Rápidos</h3>
-                        <p>Coordinación eficiente de envíos nacionales e internacionales.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">⭐</div>
-                        <h3>Sistema de Reputación</h3>
-                        <p>Calificaciones y reseñas para construir confianza en la comunidad.</p>
-                    </div>
+                <div class="products-grid" id="publicProductsGrid">
+                    <!-- Las propiedades se cargarán aquí -->
                 </div>
             </div>
         </section>
@@ -697,33 +723,29 @@
         <section class="categories" id="categorias">
             <div class="container">
                 <div class="section-title">
-                    <h2>Categorías Principales</h2>
-                    <p>Descubre nuestra amplia variedad de categorías</p>
+                    <h2>Tipos de Propiedades</h2>
+                    <p>Encuentra el tipo de propiedad que mejor se adapte a tus necesidades</p>
                 </div>
                 <div class="categories-grid">
-                    <div class="category-card">
-                        <div class="category-img" style="background-color: #3B82F6;"></div>
-                        <div class="category-content">
-                            <h3>Electrónicos</h3>
-                        </div>
+                    <div class="category-card" data-category="casa">
+                        <div class="category-icon">🏠</div>
+                        <h3>Casas</h3>
+                        <p>Desde residenciales hasta quintas</p>
                     </div>
-                    <div class="category-card">
-                        <div class="category-img" style="background-color: #EF4444;"></div>
-                        <div class="category-content">
-                            <h3>Moda</h3>
-                        </div>
+                    <div class="category-card" data-category="apartamento">
+                        <div class="category-icon">🏢</div>
+                        <h3>Apartamentos</h3>
+                        <p>Departamentos y condominios</p>
                     </div>
-                    <div class="category-card">
-                        <div class="category-img" style="background-color: #10B981;"></div>
-                        <div class="category-content">
-                            <h3>Hogar</h3>
-                        </div>
+                    <div class="category-card" data-category="terreno">
+                        <div class="category-icon">🌳</div>
+                        <h3>Terrenos</h3>
+                        <p>Lotes y parcelas disponibles</p>
                     </div>
-                    <div class="category-card">
-                        <div class="category-img" style="background-color: #F59E0B;"></div>
-                        <div class="category-content">
-                            <h3>Vehículos</h3>
-                        </div>
+                    <div class="category-card" data-category="local">
+                        <div class="category-icon">🏪</div>
+                        <h3>Comerciales</h3>
+                        <p>Locales y oficinas</p>
                     </div>
                 </div>
             </div>
@@ -732,16 +754,32 @@
         <!-- For Section -->
         <section class="for-section" id="vendedores">
             <div class="container">
+                <div class="section-title">
+                    <h2>¿Quieres Publicar tu Propiedad?</h2>
+                    <p>Únete a nuestra plataforma y llega a miles de compradores potenciales</p>
+                </div>
                 <div class="for-container">
                     <div class="for-card">
-                        <h3>Para Vendedores</h3>
-                        <p>Llega a millones de compradores potenciales. Gestiona tu inventario y construye tu reputación.</p>
-                        <a href="#" class="btn btn-primary" id="sellerRegisterBtn">Vender en Of Everything</a>
+                        <h3>💼 Para Vendedores</h3>
+                        <p>Publica tus propiedades fácilmente y gestiona tus anuncios desde un solo lugar. Llega a compradores serios sin complicaciones.</p>
+                        <ul style="text-align: left; margin-bottom: 2rem; color: var(--gray);">
+                            <li style="margin-bottom: 0.5rem;">✅ Publicación ilimitada de propiedades</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Gestión de contactos integrada</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Estadísticas de visitas</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Atención al cliente 24/7</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" id="sellerRegisterBtn">Comenzar a Vender</a>
                     </div>
-                    <div class="for-card" id="compradores">
-                        <h3>Para Compradores</h3>
-                        <p>Encuentra exactamente lo que necesitas al mejor precio. Compra con confianza.</p>
-                        <a href="#" class="btn btn-primary" id="buyerRegisterBtn">Comprar en Of Everything</a>
+                    <div class="for-card">
+                        <h3>🛒 Para Compradores</h3>
+                        <p>Encuentra exactamente lo que necesitas SIN REGISTRARTE. Navega libremente por miles de propiedades y contacta directamente con los vendedores.</p>
+                        <ul style="text-align: left; margin-bottom: 2rem; color: var(--gray);">
+                            <li style="margin-bottom: 0.5rem;">✅ Navegación sin registro obligatorio</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Contacto directo con vendedores</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Búsqueda avanzada por ubicación</li>
+                            <li style="margin-bottom: 0.5rem;">✅ Filtros por precio y características</li>
+                        </ul>
+                        <a href="#productos" class="btn btn-secondary">Explorar Propiedades</a>
                     </div>
                 </div>
             </div>
@@ -750,24 +788,24 @@
         <!-- CTA Section -->
         <section class="cta">
             <div class="container">
-                <h2>¡Únete a la Comunidad Global!</h2>
-                <p>Millones de usuarios ya confían en Of Everything para sus compras y ventas.</p>
-                <a href="#" class="btn btn-secondary" id="ctaRegisterBtn">Regístrate Gratis</a>
+                <h2>¿Listo para Publicar tu Propiedad?</h2>
+                <p>Únete a miles de vendedores que ya confían en Of Everything para encontrar compradores.</p>
+                <a href="#" class="btn btn-secondary" id="ctaRegisterBtn">Publicar Propiedad Gratis</a>
             </div>
         </section>
     </main>
 
-    <!-- Dashboard -->
-    <section class="dashboard container" id="userDashboard">
+    <!-- Dashboard (SOLO para vendedores registrados) -->
+    <section class="dashboard container" id="userDashboard" style="display: none;">
         <div class="dashboard-header">
-            <h2>Panel de Control - Of Everything</h2>
+            <h2>Panel de Vendedor - Of Everything</h2>
             <div id="userInfo"></div>
         </div>
         
         <nav class="dashboard-nav">
             <ul>
-                <li><a href="#" class="dashboard-tab active" data-tab="products">Mis Productos</a></li>
-                <li><a href="#" class="dashboard-tab" data-tab="add-product">Agregar Producto</a></li>
+                <li><a href="#" class="dashboard-tab active" data-tab="products">Mis Propiedades</a></li>
+                <li><a href="#" class="dashboard-tab" data-tab="add-product">Agregar Propiedad</a></li>
                 <li><a href="#" class="dashboard-tab" data-tab="profile">Mi Perfil</a></li>
             </ul>
         </nav>
@@ -776,100 +814,149 @@
             <div class="dashboard-sidebar">
                 <h3>Resumen</h3>
                 <div id="dashboardStats">
-                    <p>Productos activos: <span id="activeProducts">0</span></p>
-                    <p>Calificación: <span id="userRating">0</span> ⭐</p>
+                    <p>Propiedades activas: <span id="activeProducts">0</span></p>
+                    <p>Contactos recibidos: <span id="totalContacts">0</span></p>
                 </div>
             </div>
             
             <div class="dashboard-main">
-                <!-- Tab: Mis Productos -->
+                <!-- Tab: Mis Propiedades -->
                 <div class="tab-content active" id="products-tab">
-                    <h3>Mis Productos</h3>
+                    <h3>Mis Propiedades Publicadas</h3>
                     <div class="products-grid" id="userProductsGrid">
-                        <!-- Los productos se cargarán aquí -->
+                        <!-- Las propiedades del vendedor se cargarán aquí -->
                     </div>
                 </div>
                 
-                <!-- Tab: Agregar Producto -->
+                <!-- Tab: Agregar Propiedad -->
                 <div class="tab-content" id="add-product-tab">
-                    <h3>Agregar Nuevo Producto</h3>
+                    <h3>Agregar Nueva Propiedad</h3>
                     <form id="addProductForm">
                         <div class="form-group">
-                            <label for="productName">Nombre del Producto</label>
-                            <input type="text" id="productName" class="form-control" required>
+                            <label for="productName">Título de la Propiedad</label>
+                            <input type="text" id="productName" class="form-control" required placeholder="Ej: Hermosa casa en zona residencial">
                         </div>
+                        
                         <div class="form-group">
                             <label for="productDescription">Descripción</label>
-                            <textarea id="productDescription" class="form-control" required></textarea>
+                            <textarea id="productDescription" class="form-control" required placeholder="Describe tu propiedad en detalle..."></textarea>
                         </div>
+                        
                         <div class="form-group">
-                            <label for="productPrice">Precio ($)</label>
-                            <input type="number" id="productPrice" class="form-control" step="0.01" required>
+                            <label for="propertyType">Tipo de Propiedad</label>
+                            <select id="propertyType" class="form-control" required>
+                                <option value="">Selecciona el tipo</option>
+                                <option value="casa">Casa</option>
+                                <option value="apartamento">Apartamento</option>
+                                <option value="terreno">Terreno</option>
+                                <option value="local">Local Comercial</option>
+                                <option value="oficina">Oficina</option>
+                            </select>
                         </div>
-                        <button type="submit" class="btn btn-primary">Publicar Producto</button>
+                        
+                        <div class="form-group">
+                            <label for="propertyPrice">Precio ($)</label>
+                            <input type="number" id="propertyPrice" class="form-control" required placeholder="Ej: 150000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyArea">Área (m²)</label>
+                            <input type="number" id="propertyArea" class="form-control" required placeholder="Ej: 120">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyRooms">Habitaciones</label>
+                            <input type="number" id="propertyRooms" class="form-control" required placeholder="Ej: 3">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyBathrooms">Baños</label>
+                            <input type="number" id="propertyBathrooms" class="form-control" required placeholder="Ej: 2">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="propertyAddress">Dirección</label>
+                            <input type="text" id="propertyAddress" class="form-control" required placeholder="Dirección completa">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Publicar Propiedad</button>
                     </form>
-                    <div class="success-message" id="productSuccess">
-                        ✅ ¡Producto publicado exitosamente!
-                    </div>
                 </div>
                 
                 <!-- Tab: Mi Perfil -->
                 <div class="tab-content" id="profile-tab">
-                    <h3>Mi Perfil</h3>
+                    <h3>Mi Perfil de Vendedor</h3>
                     <form id="profileForm">
                         <div class="form-group">
-                            <label for="profileName">Nombre Completo</label>
-                            <input type="text" id="profileName" class="form-control" required>
+                            <label for="sellerName">Nombre Completo</label>
+                            <input type="text" id="sellerName" class="form-control" required>
                         </div>
+                        
                         <div class="form-group">
-                            <label for="profileEmail">Correo Electrónico</label>
-                            <input type="email" id="profileEmail" class="form-control" required>
+                            <label for="sellerEmail">Correo Electrónico</label>
+                            <input type="email" id="sellerEmail" class="form-control" required>
                         </div>
+                        
+                        <div class="form-group">
+                            <label for="sellerPhone">Teléfono</label>
+                            <input type="tel" id="sellerPhone" class="form-control" required>
+                        </div>
+                        
                         <button type="submit" class="btn btn-primary">Actualizar Perfil</button>
                     </form>
-                    <div class="success-message" id="profileSuccess">
-                        ✅ ¡Perfil actualizado!
-                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Of Everything</h3>
-                    <p>Tu mercado global para comprar y vender de todo.</p>
-                </div>
-                <div class="footer-column">
-                    <h3>Enlaces Rápidos</h3>
-                    <ul class="footer-links">
-                        <li><a href="#inicio">Inicio</a></li>
-                        <li><a href="#caracteristicas">Características</a></li>
-                        <li><a href="#categorias">Categorías</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contacto</h3>
-                    <ul class="footer-links">
-                        <li><a href="mailto:soporte@ofeverything.com">soporte@ofeverything.com</a></li>
-                        <li><a href="#">Centro de Ayuda</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2023 Of Everything. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
     <!-- Modales -->
+    <!-- Modal de Registro -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registro de Vendedor</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Nombre Completo</label>
+                    <input type="text" id="regName" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Correo Electrónico</label>
+                    <input type="email" id="regEmail" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPhone">Teléfono</label>
+                    <input type="tel" id="regPhone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirmar Contraseña</label>
+                    <input type="password" id="regConfirmPassword" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Registrarse como Vendedor</button>
+                
+                <div class="form-footer">
+                    <p>¿Ya tienes cuenta? <a href="#" id="showLoginFromRegister">Inicia Sesión</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Login -->
     <div class="modal" id="loginModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Iniciar Sesión</h2>
+                <h2>Iniciar Sesión - Vendedores</h2>
                 <button class="close-modal">&times;</button>
             </div>
             <form id="loginForm">
@@ -877,384 +964,589 @@
                     <label for="loginEmail">Correo Electrónico</label>
                     <input type="email" id="loginEmail" class="form-control" required>
                 </div>
+                
                 <div class="form-group">
                     <label for="loginPassword">Contraseña</label>
                     <input type="password" id="loginPassword" class="form-control" required>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Sesión</button>
+                
+                <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+                
                 <div class="form-footer">
-                    <p>¿No tienes cuenta? <a href="#" id="switchToRegister">Regístrate</a></p>
+                    <p>¿No tienes cuenta? <a href="#" id="showRegisterFromLogin">Regístrate como Vendedor</a></p>
                 </div>
             </form>
-            <div class="success-message" id="loginSuccess">
-                ✅ ¡Bienvenido! Redirigiendo...
-            </div>
         </div>
     </div>
 
-    <div class="modal" id="registerModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Crear Cuenta</h2>
-                <button class="close-modal">&times;</button>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Of Everything</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Propiedades</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#vendedores">Vender</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ayuda</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Centro de ayuda</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Políticas de privacidad</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Vendedores</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cómo vender</a></li>
+                        <li><a href="#">Recursos para vendedores</a></li>
+                        <li><a href="#">Comunidad</a></li>
+                        <li><a href="#">Programa de afiliados</a></li>
+                    </ul>
+                </div>
             </div>
-            <form id="registerForm">
-                <div class="form-group">
-                    <label for="registerName">Nombre Completo</label>
-                    <input type="text" id="registerName" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label for="registerEmail">Correo Electrónico</label>
-                    <input type="email" id="registerEmail" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label for="registerPassword">Contraseña</label>
-                    <input type="password" id="registerPassword" class="form-control" required>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Crear Cuenta</button>
-                <div class="form-footer">
-                    <p>¿Ya tienes cuenta? <a href="#" id="switchToLogin">Inicia Sesión</a></p>
-                </div>
-            </form>
-            <div class="success-message" id="registerSuccess">
-                ✅ ¡Cuenta creada exitosamente!
+            <div class="copyright">
+                <p>&copy; 2024 Of Everything. Todos los derechos reservados.</p>
             </div>
         </div>
-    </div>
+    </footer>
 
     <script>
-        // JAVASCRIPT COMPLETO
+        // SISTEMA COMPLETO Y FUNCIONAL
+        
+        // Base de datos en localStorage
+        const DB = {
+            getUsers: () => JSON.parse(localStorage.getItem('ofEverythingUsers')) || [],
+            saveUsers: (users) => localStorage.setItem('ofEverythingUsers', JSON.stringify(users)),
+            getProducts: () => JSON.parse(localStorage.getItem('ofEverythingProducts')) || [],
+            saveProducts: (products) => localStorage.setItem('ofEverythingProducts', JSON.stringify(products)),
+            getCurrentUser: () => JSON.parse(localStorage.getItem('ofEverythingCurrentUser')) || null,
+            setCurrentUser: (user) => {
+                if (user) {
+                    localStorage.setItem('ofEverythingCurrentUser', JSON.stringify(user));
+                } else {
+                    localStorage.removeItem('ofEverythingCurrentUser');
+                }
+            }
+        };
+
+        // Estado de la aplicación
+        let currentUser = DB.getCurrentUser();
+        let products = DB.getProducts();
+        let users = DB.getUsers();
+
+        // Inicializar la aplicación
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('🚀 Of Everything - Página cargada');
-            
-            // Elementos del DOM
-            const mainContent = document.getElementById('mainContent');
-            const userDashboard = document.getElementById('userDashboard');
-            const loginBtn = document.getElementById('loginBtn');
-            const registerBtn = document.getElementById('registerBtn');
-            const logoutBtn = document.getElementById('logoutBtn');
-            
-            // Estado de la aplicación
-            const appState = {
-                currentUser: null,
-                users: JSON.parse(localStorage.getItem('ofEverythingUsers')) || [],
-                products: JSON.parse(localStorage.getItem('ofEverythingProducts')) || []
-            };
-            
-            // Inicializar la aplicación
             initApp();
+        });
+
+        function initApp() {
+            // Configurar event listeners
+            setupEventListeners();
             
-            function initApp() {
-                setupEventListeners();
-                checkAuthentication();
+            // Verificar estado de autenticación
+            checkAuthState();
+            
+            // Cargar productos públicos
+            loadPublicProducts();
+            
+            // Crear datos de ejemplo si no hay
+            if (products.length === 0) {
+                createSampleProperties();
             }
+        }
+
+        function setupEventListeners() {
+            // Botones de autenticación
+            document.getElementById('loginBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                showModal('loginModal');
+            });
             
-            function setupEventListeners() {
-                // Botones de autenticación
-                loginBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showModal('loginModal');
+            document.getElementById('registerBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                showModal('registerModal');
+            });
+            
+            document.getElementById('sellerRegisterBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                showModal('registerModal');
+            });
+            
+            document.getElementById('heroSellerBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                showModal('registerModal');
+            });
+            
+            document.getElementById('ctaRegisterBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                showModal('registerModal');
+            });
+            
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                logout();
+            });
+            
+            // Formularios
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('addProductForm').addEventListener('submit', handleAddProduct);
+            document.getElementById('profileForm').addEventListener('submit', handleProfileUpdate);
+            
+            // Navegación entre modales
+            document.getElementById('showLoginFromRegister').addEventListener('click', (e) => {
+                e.preventDefault();
+                hideModal('registerModal');
+                showModal('loginModal');
+            });
+            
+            document.getElementById('showRegisterFromLogin').addEventListener('click', (e) => {
+                e.preventDefault();
+                hideModal('loginModal');
+                showModal('registerModal');
+            });
+            
+            // Cerrar modales
+            document.querySelectorAll('.close-modal').forEach(button => {
+                button.addEventListener('click', function() {
+                    hideModal(this.closest('.modal').id);
                 });
-                
-                registerBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showModal('registerModal');
-                });
-                
-                logoutBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    logout();
-                });
-                
-                // Formularios
-                document.getElementById('loginForm').addEventListener('submit', handleLogin);
-                document.getElementById('registerForm').addEventListener('submit', handleRegister);
-                document.getElementById('addProductForm').addEventListener('submit', handleAddProduct);
-                document.getElementById('profileForm').addEventListener('submit', handleUpdateProfile);
-                
-                // Botones de registro especiales
-                document.getElementById('heroRegisterBtn').addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showModal('registerModal');
-                });
-                
-                document.getElementById('sellerRegisterBtn').addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showModal('registerModal');
-                });
-                
-                document.getElementById('buyerRegisterBtn').addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showModal('registerModal');
-                });
-                
-                document.getElementById('ctaRegisterBtn').addEventListener('click', (e) => {
-                    e.preventDefault();
-                    showModal('registerModal');
-                });
-                
-                document.getElementById('exploreProductsBtn').addEventListener('click', (e) => {
-                    e.preventDefault();
-                    if (!appState.currentUser) {
-                        alert('Por favor, regístrate para explorar productos.');
-                        showModal('registerModal');
+            });
+            
+            // Cerrar modal al hacer clic fuera
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        hideModal(this.id);
                     }
                 });
-                
-                // Navegación entre modales
-                document.getElementById('switchToRegister').addEventListener('click', (e) => {
+            });
+            
+            // Pestañas del dashboard
+            document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                tab.addEventListener('click', function(e) {
                     e.preventDefault();
-                    hideModal('loginModal');
-                    showModal('registerModal');
-                });
-                
-                document.getElementById('switchToLogin').addEventListener('click', (e) => {
-                    e.preventDefault();
-                    hideModal('registerModal');
-                    showModal('loginModal');
-                });
-                
-                // Cerrar modales
-                document.querySelectorAll('.close-modal').forEach(button => {
-                    button.addEventListener('click', hideAllModals);
-                });
-                
-                // Cerrar modal al hacer clic fuera
-                document.querySelectorAll('.modal').forEach(modal => {
-                    modal.addEventListener('click', (e) => {
-                        if (e.target === modal) {
-                            hideAllModals();
-                        }
-                    });
-                });
-                
-                // Navegación del dashboard
-                document.querySelectorAll('.dashboard-tab').forEach(tab => {
-                    tab.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        switchTab(tab.dataset.tab);
-                    });
-                });
-            }
-            
-            function showModal(modalId) {
-                hideAllModals();
-                document.getElementById(modalId).style.display = 'flex';
-            }
-            
-            function hideModal(modalId) {
-                document.getElementById(modalId).style.display = 'none';
-            }
-            
-            function hideAllModals() {
-                document.querySelectorAll('.modal').forEach(modal => {
-                    modal.style.display = 'none';
-                });
-            }
-            
-            function handleRegister(e) {
-                e.preventDefault();
-                
-                const userData = {
-                    name: document.getElementById('registerName').value,
-                    email: document.getElementById('registerEmail').value,
-                    password: document.getElementById('registerPassword').value,
-                    id: Date.now().toString(),
-                    createdAt: new Date().toISOString()
-                };
-                
-                // Guardar usuario
-                appState.users.push(userData);
-                appState.currentUser = userData;
-                localStorage.setItem('ofEverythingUsers', JSON.stringify(appState.users));
-                localStorage.setItem('userData', JSON.stringify(userData));
-                
-                showSuccess('registerSuccess');
-                setTimeout(() => {
-                    hideAllModals();
-                    showDashboard();
-                    e.target.reset();
-                }, 1500);
-            }
-            
-            function handleLogin(e) {
-                e.preventDefault();
-                
-                const email = document.getElementById('loginEmail').value;
-                const password = document.getElementById('loginPassword').value;
-                
-                // Usuario de prueba
-                if (email === 'test@test.com' && password === 'password') {
-                    const testUser = {
-                        id: '1',
-                        name: 'Usuario de Prueba',
-                        email: 'test@test.com',
-                        createdAt: new Date().toISOString()
-                    };
                     
-                    appState.currentUser = testUser;
-                    localStorage.setItem('userData', JSON.stringify(testUser));
+                    // Remover clase active de todas las pestañas
+                    document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
                     
-                    showSuccess('loginSuccess');
-                    setTimeout(() => {
-                        hideAllModals();
-                        showDashboard();
-                        e.target.reset();
-                    }, 1500);
-                } else {
-                    // Buscar usuario en localStorage
-                    const user = appState.users.find(u => u.email === email && u.password === password);
-                    if (user) {
-                        appState.currentUser = user;
-                        localStorage.setItem('userData', JSON.stringify(user));
-                        
-                        showSuccess('loginSuccess');
-                        setTimeout(() => {
-                            hideAllModals();
-                            showDashboard();
-                            e.target.reset();
-                        }, 1500);
-                    } else {
-                        alert('Credenciales incorrectas. Usa: test@test.com / password');
-                    }
-                }
-            }
-            
-            function handleAddProduct(e) {
-                e.preventDefault();
-                
-                const productData = {
-                    name: document.getElementById('productName').value,
-                    description: document.getElementById('productDescription').value,
-                    price: parseFloat(document.getElementById('productPrice').value),
-                    id: Date.now().toString(),
-                    sellerId: appState.currentUser.id,
-                    sellerName: appState.currentUser.name,
-                    createdAt: new Date().toISOString()
-                };
-                
-                appState.products.push(productData);
-                localStorage.setItem('ofEverythingProducts', JSON.stringify(appState.products));
-                
-                showSuccess('productSuccess');
-                updateUserProducts();
-                e.target.reset();
-            }
-            
-            function handleUpdateProfile(e) {
-                e.preventDefault();
-                
-                const updates = {
-                    name: document.getElementById('profileName').value,
-                    email: document.getElementById('profileEmail').value
-                };
-                
-                const userIndex = appState.users.findIndex(u => u.id === appState.currentUser.id);
-                if (userIndex !== -1) {
-                    appState.users[userIndex] = { ...appState.users[userIndex], ...updates };
-                    appState.currentUser = appState.users[userIndex];
+                    // Agregar clase active a la pestaña clickeada
+                    this.classList.add('active');
                     
-                    localStorage.setItem('ofEverythingUsers', JSON.stringify(appState.users));
-                    localStorage.setItem('userData', JSON.stringify(appState.currentUser));
-                    
-                    showSuccess('profileSuccess');
-                    updateUserInfo();
-                }
-            }
+                    // Mostrar el contenido correspondiente
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
             
-            function showSuccess(elementId) {
-                const element = document.getElementById(elementId);
-                element.style.display = 'block';
-                setTimeout(() => {
-                    element.style.display = 'none';
-                }, 3000);
-            }
-            
-            function checkAuthentication() {
-                const userData = localStorage.getItem('userData');
-                if (userData) {
-                    appState.currentUser = JSON.parse(userData);
-                    showDashboard();
-                } else {
-                    showMainContent();
-                }
-            }
-            
-            function showDashboard() {
-                mainContent.style.display = 'none';
-                userDashboard.style.display = 'block';
-                logoutBtn.style.display = 'inline-block';
-                loginBtn.style.display = 'none';
-                registerBtn.style.display = 'none';
+            // Filtros de productos
+            document.getElementById('categoryFilter').addEventListener('change', loadPublicProducts);
+            document.getElementById('sortFilter').addEventListener('change', loadPublicProducts);
+        }
+
+        function checkAuthState() {
+            if (currentUser) {
+                // Usuario logueado
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('registerBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                document.getElementById('mainContent').style.display = 'none';
+                document.getElementById('userDashboard').style.display = 'block';
                 
                 updateUserInfo();
-                updateUserProducts();
-                loadUserProfile();
+                loadUserProducts();
+            } else {
+                // Usuario NO logueado
+                document.getElementById('loginBtn').style.display = 'inline-block';
+                document.getElementById('registerBtn').style.display = 'inline-block';
+                document.getElementById('logoutBtn').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('userDashboard').style.display = 'none';
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Las contraseñas no coinciden');
+                return;
             }
             
-            function showMainContent() {
-                mainContent.style.display = 'block';
-                userDashboard.style.display = 'none';
-                logoutBtn.style.display = 'none';
-                loginBtn.style.display = 'inline-block';
-                registerBtn.style.display = 'inline-block';
+            if (users.find(user => user.email === email)) {
+                alert('Ya existe un usuario con este correo electrónico');
+                return;
             }
             
-            function logout() {
-                appState.currentUser = null;
-                localStorage.removeItem('userData');
-                showMainContent();
+            const newUser = {
+                id: Date.now().toString(),
+                name,
+                email,
+                phone,
+                password,
+                joinDate: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            DB.saveUsers(users);
+            
+            currentUser = newUser;
+            DB.setCurrentUser(currentUser);
+            
+            alert('¡Registro exitoso! Ahora puedes publicar propiedades.');
+            hideModal('registerModal');
+            checkAuthState();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                DB.setCurrentUser(currentUser);
+                checkAuthState();
+                hideModal('loginModal');
+                alert(`¡Bienvenido de nuevo ${user.name}!`);
+            } else {
+                alert('Correo electrónico o contraseña incorrectos');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            DB.setCurrentUser(null);
+            checkAuthState();
+            alert('Has cerrado sesión como vendedor');
+            loadPublicProducts();
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                alert('Debes iniciar sesión como vendedor para publicar propiedades');
+                showModal('loginModal');
+                return;
             }
             
-            function updateUserInfo() {
-                document.getElementById('userInfo').textContent = `Bienvenido, ${appState.currentUser.name}`;
-            }
+            const name = document.getElementById('productName').value;
+            const description = document.getElementById('productDescription').value;
+            const type = document.getElementById('propertyType').value;
+            const price = parseFloat(document.getElementById('propertyPrice').value);
+            const area = parseFloat(document.getElementById('propertyArea').value);
+            const rooms = parseInt(document.getElementById('propertyRooms').value);
+            const bathrooms = parseInt(document.getElementById('propertyBathrooms').value);
+            const address = document.getElementById('propertyAddress').value;
             
-            function updateUserProducts() {
-                const userProducts = appState.products.filter(p => p.sellerId === appState.currentUser.id);
-                const productsGrid = document.getElementById('userProductsGrid');
-                const activeProducts = document.getElementById('activeProducts');
+            const newProduct = {
+                id: Date.now().toString(),
+                sellerId: currentUser.id,
+                sellerName: currentUser.name,
+                sellerEmail: currentUser.email,
+                sellerPhone: currentUser.phone,
+                name,
+                description,
+                category: 'properties',
+                type,
+                price,
+                area,
+                rooms,
+                bathrooms,
+                address,
+                date: new Date().toISOString(),
+                status: 'active'
+            };
+            
+            products.push(newProduct);
+            DB.saveProducts(products);
+            
+            // Limpiar formulario
+            document.getElementById('addProductForm').reset();
+            
+            alert('¡Propiedad publicada exitosamente! Ya es visible para todos los visitantes.');
+            
+            // Recargar productos
+            loadUserProducts();
+            loadPublicProducts();
+            
+            // Cambiar a la pestaña de productos
+            document.querySelector('[data-tab="products"]').click();
+        }
+
+        function handleProfileUpdate(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('sellerName').value;
+            const email = document.getElementById('sellerEmail').value;
+            const phone = document.getElementById('sellerPhone').value;
+            
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].name = name;
+                users[userIndex].email = email;
+                users[userIndex].phone = phone;
                 
-                activeProducts.textContent = userProducts.length;
+                DB.saveUsers(users);
+                currentUser = users[userIndex];
+                DB.setCurrentUser(currentUser);
+                updateUserInfo();
                 
-                productsGrid.innerHTML = '';
-                userProducts.forEach(product => {
-                    const productCard = document.createElement('div');
-                    productCard.className = 'product-card';
-                    productCard.innerHTML = `
-                        <div class="product-image" style="background-color: #3B82F6;"></div>
-                        <div class="product-info">
-                            <h4>${product.name}</h4>
-                            <p>${product.description.substring(0, 50)}...</p>
-                            <div class="product-price">$${product.price}</div>
-                        </div>
-                    `;
-                    productsGrid.appendChild(productCard);
-                });
+                alert('Perfil actualizado exitosamente');
+            }
+        }
+
+        function loadPublicProducts() {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const sortFilter = document.getElementById('sortFilter').value;
+            
+            // Recargar productos desde localStorage
+            products = DB.getProducts();
+            
+            let filteredProducts = products.filter(product => product.status === 'active');
+            
+            if (categoryFilter) {
+                filteredProducts = filteredProducts.filter(product => product.type === categoryFilter);
             }
             
-            function loadUserProfile() {
-                document.getElementById('profileName').value = appState.currentUser.name;
-                document.getElementById('profileEmail').value = appState.currentUser.email;
+            // Ordenar
+            switch(sortFilter) {
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                default:
+                    filteredProducts.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
             }
             
-            function switchTab(tabName) {
-                // Remover clase active de todas las pestañas
-                document.querySelectorAll('.dashboard-tab').forEach(tab => {
-                    tab.classList.remove('active');
-                });
-                document.querySelectorAll('.tab-content').forEach(content => {
-                    content.classList.remove('active');
-                });
+            const grid = document.getElementById('publicProductsGrid');
+            grid.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const productCard = createProductCard(product, false);
+                grid.appendChild(productCard);
+            });
+
+            // Si no hay productos, mostrar mensaje
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--gray);">
+                        <h3>No hay propiedades disponibles</h3>
+                        <p>Sé el primero en publicar una propiedad</p>
+                    </div>
+                `;
+            }
+        }
+
+        function loadUserProducts() {
+            if (!currentUser) return;
+            
+            const userProducts = products.filter(product => product.sellerId === currentUser.id);
+            
+            document.getElementById('activeProducts').textContent = userProducts.length;
+            
+            const grid = document.getElementById('userProductsGrid');
+            grid.innerHTML = '';
+            
+            userProducts.forEach(product => {
+                const productCard = createProductCard(product, true);
+                grid.appendChild(productCard);
+            });
+
+            if (userProducts.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--gray);">
+                        <h3>Aún no has publicado propiedades</h3>
+                        <p>Usa la pestaña "Agregar Propiedad" para comenzar</p>
+                    </div>
+                `;
+            }
+        }
+
+        function createProductCard(product, isOwner = false) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.id = product.id;
+            
+            card.innerHTML = `
+                <div class="product-image">
+                    ${getPropertyIcon(product.type)}
+                </div>
+                <div class="product-info">
+                    <span class="category-badge">${getTypeName(product.type)}</span>
+                    <h4>${product.name}</h4>
+                    <p class="product-description">${product.description.substring(0, 100)}...</p>
+                    <div class="product-price">$${product.price.toLocaleString()}</div>
+                    <div class="product-area">Área: ${product.area} m²</div>
+                    <div class="product-rooms">Habitaciones: ${product.rooms}</div>
+                    <div class="product-seller">Vendedor: ${product.sellerName}</div>
+                    <div class="product-actions">
+                        ${!isOwner ? 
+                            `<button class="btn btn-primary btn-small contact-seller">Contactar</button>` : 
+                            `<button class="btn btn-outline btn-small delete-product">Eliminar</button>`
+                        }
+                    </div>
+                </div>
+            `;
+            
+            if (isOwner) {
+                card.querySelector('.delete-product').addEventListener('click', () => deleteProduct(product.id));
+            } else {
+                card.querySelector('.contact-seller').addEventListener('click', () => contactSeller(product));
+            }
+            
+            return card;
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('¿Estás seguro de que quieres eliminar esta propiedad?')) {
+                const productIndex = products.findIndex(p => p.id === productId);
+                if (productIndex !== -1) {
+                    products.splice(productIndex, 1);
+                    DB.saveProducts(products);
+                    loadUserProducts();
+                    loadPublicProducts();
+                    alert('Propiedad eliminada correctamente');
+                }
+            }
+        }
+
+        function contactSeller(product) {
+            alert(`Información de contacto:\n\nVendedor: ${product.sellerName}\nEmail: ${product.sellerEmail}\nTeléfono: ${product.sellerPhone}\n\n¡Contacta directamente con el vendedor!`);
+        }
+
+        function updateUserInfo() {
+            if (currentUser) {
+                document.getElementById('userInfo').innerHTML = `
+                    <div>
+                        <strong>${currentUser.name}</strong><br>
+                        <small>${currentUser.email}</small>
+                    </div>
+                `;
                 
-                // Agregar clase active a la pestaña clickeada
-                document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
-                document.getElementById(`${tabName}-tab`).classList.add('active');
+                document.getElementById('sellerName').value = currentUser.name || '';
+                document.getElementById('sellerEmail').value = currentUser.email || '';
+                document.getElementById('sellerPhone').value = currentUser.phone || '';
             }
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function getPropertyIcon(type) {
+            const icons = {
+                'casa': '🏠',
+                'apartamento': '🏢',
+                'terreno': '🌳',
+                'local': '🏪',
+                'oficina': '🏢'
+            };
+            return icons[type] || '🏠';
+        }
+
+        function getTypeName(type) {
+            const names = {
+                'casa': 'Casa',
+                'apartamento': 'Apartamento',
+                'terreno': 'Terreno',
+                'local': 'Local Comercial',
+                'oficina': 'Oficina'
+            };
+            return names[type] || 'Propiedad';
+        }
+
+        function createSampleProperties() {
+            const sampleProperties = [
+                {
+                    id: '1',
+                    sellerId: 'sample-1',
+                    sellerName: 'Carlos Rodríguez',
+                    sellerEmail: 'carlos@ejemplo.com',
+                    sellerPhone: '+1 234 567 8900',
+                    name: 'Hermosa Casa Familiar en Zona Residencial',
+                    description: 'Amplia casa de 4 habitaciones, 3 baños, con jardín y piscina. Perfecta para familia.',
+                    category: 'properties',
+                    type: 'casa',
+                    price: 350000,
+                    area: 180,
+                    rooms: 4,
+                    bathrooms: 3,
+                    address: 'Zona Norte, Calle Principal #123',
+                    date: new Date().toISOString(),
+                    status: 'active'
+                },
+                {
+                    id: '2',
+                    sellerId: 'sample-2',
+                    sellerName: 'María González',
+                    sellerEmail: 'maria@ejemplo.com',
+                    sellerPhone: '+1 234 567 8901',
+                    name: 'Moderno Apartamento con Vista al Mar',
+                    description: 'Elegante apartamento en torre de lujo, 2 habitaciones, 2 baños, cocina integral.',
+                    category: 'properties',
+                    type: 'apartamento',
+                    price: 220000,
+                    area: 95,
+                    rooms: 2,
+                    bathrooms: 2,
+                    address: 'Zona Costera, Torre Marina #45',
+                    date: new Date().toISOString(),
+                    status: 'active'
+                }
+            ];
             
-            // Inicializar primera pestaña
-            switchTab('products');
-        });
+            const sampleUsers = [
+                {
+                    id: 'sample-1',
+                    name: 'Carlos Rodríguez',
+                    email: 'carlos@ejemplo.com',
+                    phone: '+1 234 567 8900',
+                    password: 'password',
+                    joinDate: new Date().toISOString()
+                },
+                {
+                    id: 'sample-2',
+                    name: 'María González',
+                    email: 'maria@ejemplo.com',
+                    phone: '+1 234 567 8901',
+                    password: 'password',
+                    joinDate: new Date().toISOString()
+                }
+            ];
+            
+            products.push(...sampleProperties);
+            users.push(...sampleUsers);
+            DB.saveProducts(products);
+            DB.saveUsers(users);
+            loadPublicProducts();
+        }
     </script>
 </body>
 </html>
